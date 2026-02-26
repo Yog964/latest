@@ -14,6 +14,13 @@ import 'dart:async';
 
 // Automatically determine the correct baseUrl for the environment
 String getBaseUrl() {
+  // If you host on Vercel, replace this string with your Vercel URL without the trailing slash:
+  // e.g. return 'https://your-vercel-backend-url.vercel.app';
+  bool isProduction = false; // SET THIS TO TRUE WHEN YOU HAVE YOUR VERCEL URL
+  if (isProduction) {
+     return 'https://your-vercel-backend-url.vercel.app';
+  }
+
   if (kIsWeb) return 'http://localhost:8000';
   if (Platform.isAndroid) return 'http://10.0.2.2:8000';
   return 'http://localhost:8000';

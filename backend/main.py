@@ -104,8 +104,8 @@ def read_users_me(current_user: models.User = Depends(get_current_user)):
     return current_user
 
 
-# Fake directory for uploads for now
-UPLOAD_DIR = "uploads"
+# Fake directory for uploads for now. Vercel is read-only except /tmp
+UPLOAD_DIR = "/tmp/uploads" if os.environ.get("VERCEL") else "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 @app.post("/upload/", response_model=dict)
@@ -116,6 +116,7 @@ async def upload_file(file: UploadFile = File(...)):
     file_location = f"{UPLOAD_DIR}/{unique_filename}"
     with open(file_location, "wb+") as file_object:
         file_object.write(file.file.read())
+    # Return as path so frontend logic doesn't break
     return {"image_url": file_location}
 
 
