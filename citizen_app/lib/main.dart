@@ -16,9 +16,9 @@ import 'dart:async';
 String getBaseUrl() {
   // If you host on Vercel, replace this string with your Vercel URL without the trailing slash:
   // e.g. return 'https://your-vercel-backend-url.vercel.app';
-  bool isProduction = false; // SET THIS TO TRUE WHEN YOU HAVE YOUR VERCEL URL
+  bool isProduction = true; // SET THIS TO TRUE WHEN YOU HAVE YOUR VERCEL URL
   if (isProduction) {
-     return 'https://your-vercel-backend-url.vercel.app';
+     return 'https://smart-urban-backend23.vercel.app';
   }
 
   if (kIsWeb) return 'http://localhost:8000';
@@ -841,7 +841,7 @@ class _ReportIssuePageState extends State<ReportIssuePage> {
       print("DEBUG: Fetching current position...");
       final pos = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
-        timeLimit: const Duration(seconds: 5),
+        timeLimit: const Duration(seconds: 15),
       );
       print("DEBUG: Position fetched: ${pos.latitude}, ${pos.longitude}");
       
